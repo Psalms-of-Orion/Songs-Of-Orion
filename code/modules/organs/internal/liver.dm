@@ -10,6 +10,9 @@
 	max_blood_storage = 25
 	oxygen_req = 7
 	nutriment_req = 5
+	max_damage = IORGAN_VITAL_HEALTH
+	min_bruised_damage = IORGAN_VITAL_BRUISE
+	min_broken_damage = IORGAN_VITAL_BREAK
 
 /obj/item/organ/internal/liver/big
 	name = "gargantuan liver"
