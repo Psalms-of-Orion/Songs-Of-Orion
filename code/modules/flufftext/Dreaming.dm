@@ -30,5 +30,5 @@ mob/living/carbon/proc/dream()
 mob/living/carbon/proc/handle_dreams()
 	if(client && !dreaming && prob(5))
 		dream()
-
+		reagents.add_reagent("melatonin", (rand(2,12)))
 mob/living/carbon/var/dreaming = 0

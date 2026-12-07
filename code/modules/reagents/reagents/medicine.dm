@@ -919,3 +919,26 @@
 	..()
 	M.stats.removePerk(PERK_NJOY)
 
+/datum/reagent/medicine/sleepy
+	name = "Melatonin"
+	id = "melatonin"
+	description = "Melatonin is a hormone naturally produced by the brain to regulate sleep functions."
+	taste_description = "bitterness"
+	reagent_state = LIQUID
+	color = "#00BFFF"
+	overdose = REAGENTS_OVERDOSE * 99
+	metabolism = REM * 20
+	scannable = 0
+
+/datum/reagent/medicine/sleepy/affect_blood(mob/living/carbon/M, alien, effect_multiplier)
+	M.adjustOxyLoss(-0.25 * effect_multiplier)
+	M.heal_organ_damage(0.25 * effect_multiplier, 0.25 * effect_multiplier)
+	M.add_chemical_effect(CE_ANTITOX, 0.25)
+	M.add_chemical_effect(CE_BLOODCLOT, 0.1)
+	M.dizziness = 0
+	M.stuttering = 0
+	M.confused = 0
+	M.add_chemical_effect(CE_STABLE)
+	M.add_chemical_effect(CE_PAINKILLER, 5)
+	M.add_chemical_effect(CE_PULSE, 1)
+	M.add_chemical_effect(CE_BONE_MEND, 0.3)
